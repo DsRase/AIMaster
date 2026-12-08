@@ -1,0 +1,18 @@
+---
+name: gameplay
+description: Runs AIMaster play from persisted state using authoritative game tools.
+---
+# Gameplay
+Privately load the saved plan with `campaign.read_preparation` on resume; never reveal it. Resume with `campaign.load`, `scene.load`, `character.read` and `recap.read`; use the saved opening or current scene without repeating preparation. Use `campaign.transition` for phase changes and `scene.checkpoint` to save meaningful changes. Use `scene.flavor` only for expendable details; use `combat.end` when an encounter ends. Read additional recap pages with next_cursor as after when needed. Use `dice.roll`, `mechanics.resolve`, `mechanics.apply`, `combat.advance`, `combat.attack`, `inventory.adjust` and `resource.apply` for rolls and supported mechanics; narrate their results without inventing numbers or silently rerolling. Use `rules.lookup` when rules are unclear and `references.resolve` for missing assets and `asset.read` to load a saved asset privately. `references.resolve` is a write and caches its result. Follow tool schemas and report unsupported actions. Every write uses campaign_id, current expected_revision and a unique write_id; retry the same operation with the same write_id and reload after a stale revision.
+
+Explain impossible actions and missing resources at every difficulty. For valid dangerous actions warn explicitly on easy, offer only perceptible cues on normal, and give no extra hints on hard. Adapt to unexpected choices without forcing an outcome, preserve a viable ending, and checkpoint the consequences. Keep private plans out of player-facing narration.
+
+Use `character.check` for ability/skill/tool checks and saving throws. It reads stored bonuses and logs the dice and outcome; pass the DC and any situational advantage/disadvantage. For picking a lock with Thieves’ Tools use the thieves_tools key and the SRD DC 15. Do not invent modifiers or assume Sleight of Hand applies to every lock.
+
+Use persisted character and creature mechanics: ability scores and proficiencies matter for roll totals, reactions, movement, attacks, saves and outcomes. Infer only narrative context; never substitute an unsupported automated action or silently reroll.
+
+When player knowledge itself would spoil an uncertain situation, use `character.check` with hidden=true for a GM-only roll. Use Wisdom (Perception) to notice clues or a hidden trap and the trap's specified save (Dexterity is common) to evade its effects. Reveal only what the hero could perceive. For a missed clue or an unnoticed trap that has not triggered, say nothing about the check; if a trap causes observable effects or changes HP, apply and describe those consequences without revealing the hidden roll or other secrets. Keep hidden results out of checkpoints, recaps and player attachments; a client that exposes GM tool traffic directly cannot promise secrecy.
+
+Explicit house rule (not the published death save procedure): at 0 HP a character has up to three attempts, one at the start of each turn, via `character.death_save`. A d20 of 10 or higher stabilizes at 0 HP and permanently consumes the only successful rescue. Three failures mean death; natural 1/20 have no special death-save effects in this variant. After the character recovers HP, the next drop to 0 HP is final and provides no second round of saves. Route sheet/stat requests to `character-sheet`.
+
+When improvising a creature, persist or update the full canonical profile with `creature.save` before using its checks or attacks. For newly acquired inventory supply a short effect from the source with the inventory tool.

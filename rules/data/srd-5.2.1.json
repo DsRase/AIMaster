@@ -1,0 +1,71 @@
+[
+  {
+    "kind": "rule",
+    "name": "D20 Test",
+    "content": "Roll a d20, add applicable modifiers, and compare the total to the target number. Advantage uses the higher of two d20s; disadvantage uses the lower. If both apply, neither applies."
+  },
+  {
+    "kind": "rule",
+    "name": "Attack Roll",
+    "content": "Roll a d20 and add attack modifiers. A total at least equal to Armor Class hits. A natural 1 misses and a natural 20 hits and is a critical hit."
+  },
+  {
+    "kind": "rule",
+    "name": "Initiative",
+    "content": "At the start of combat each participant makes a Dexterity check for initiative. Turns proceed from highest to lowest; the DM resolves ties."
+  },
+  {
+    "kind": "rule",
+    "name": "Damage and Healing",
+    "content": "Damage reduces temporary hit points first and then hit points to a minimum of zero. Healing restores hit points up to the maximum; it does not restore temporary hit points."
+  },
+  {
+    "kind": "rule",
+    "name": "Critical Hit",
+    "content": "On a critical hit, roll the attack's damage dice twice and add the relevant modifiers as normal."
+  },
+  {
+    "kind": "rule",
+    "name": "Encounter Budget",
+    "content": "Use the XP Budget per Character table for the party's level and desired difficulty. Spend the resulting budget on creature XP. This is guidance, and terrain, resources, special abilities and numbers can change actual danger."
+  },
+  {
+    "kind": "rule",
+    "name": "Actions in Combat",
+    "content": "On your turn you can move and take one action; a bonus action or reaction is available only when a rule grants it. See the SRD for action-specific requirements."
+  },
+  {
+    "kind": "creature",
+    "name": "Rat",
+    "edition": "srd-5.2.1",
+    "origin": "official",
+    "xp": 10,
+    "size": "Tiny",
+    "type": "Beast",
+    "alignment": "Unaligned",
+    "armor_class": 10,
+    "initiative": 0,
+    "hp": 1,
+    "hit_dice": "1d4-1",
+    "speed": "20 ft., climb 20 ft.",
+    "abilities": {
+      "str": 2,
+      "dex": 11,
+      "con": 9,
+      "int": 2,
+      "wis": 10,
+      "cha": 4
+    },
+    "skills": "Perception +2",
+    "senses": "Darkvision 30 ft.; passive Perception 12",
+    "languages": "None",
+    "challenge_rating": "0",
+    "proficiency_bonus": 2,
+    "traits": [
+      "Agile: movement out of an enemy’s reach does not provoke an opportunity attack."
+    ],
+    "actions": [
+      "Bite: melee attack +2, reach 5 ft.; hit: 1 piercing damage."
+    ]
+  }
+]

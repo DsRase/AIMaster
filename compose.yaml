@@ -1,0 +1,27 @@
+services:
+  mcp:
+    build: .
+    network_mode: none
+    stdin_open: true
+    volumes:
+      - aimaster-data:/data
+  mcp-reference:
+    profiles: [reference]
+    build: .
+    stdin_open: true
+    environment:
+      AIMASTER_REFERENCE_URL: http://reference:8765
+    networks: [reference-internal]
+    volumes:
+      - aimaster-data:/data
+  reference:
+    profiles: [reference]
+    build: .
+    entrypoint: [python, -m, aimaster.adapters.sources.worker]
+    networks: [reference-internal, reference-egress]
+networks:
+  reference-internal:
+    internal: true
+  reference-egress: {}
+volumes:
+  aimaster-data:
